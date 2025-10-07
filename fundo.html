@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundos rolando em Parallax</title>
+    <script src="animacao.js"></script>
+    <script src="fundo.js"></script>
+    <script src="nave.js"></script>
+</head>
+<body>
+    <canvas id="canvas_fundo" width="500" height="500"></canvas>
+    <script>
+            var canvas = document.getElementById('canvas_fundo');
+            var context = canvas.getContext('2d');
+
+        var imgEspaco = new Image();
+        imgEspaco.src = 'fundo-espaco.png';
+
+        var imgEstrelas =  new Image();
+        imgEstrelas.src = 'fundo-estrelas.png';
+
+        var ImgNuvens = new Image();
+        ImgNuvens.src = 'fundo-nuvens.png';
+
+         var ImgNave = new Image();
+        ImgNuvens.src = 'nave.png';
+
+        var animacao = new Animacao(context);
+        
+        var carregadas = 0;
+        var total = 3;
+
+        imgEspaco.onload = carregando;
+        imgEstrelas.onload = carregando;
+        ImgNuvens.onload = carregando;
+
+        function carregando() {
+            carregadas++;
+            if (carregadas == total) iniciar ();
+        }
+
+        function iniciar(){
+            var canvas = document.getElementById('canvas_fundo');
+            var context = canvas.getContext('2d');
+
+        var fundoEspaco =  new Fundo(context, imgEspaco);
+        var fundoEstrelas =  new Fundo(context, imgEstrelas);
+        var fundoNuvens = new Fundo(context, ImgNuvens);
+
+        fundoEspaco.velocidade = 3;
+        fundoEstrelas.velocidade = 7;
+        fundoNuvens.velocidade = 10;
+
+        var animacao = new Animacao(context);
+        animacao.novoSprite(fundoEspaco);
+        animacao.novoSprite(fundoEstrelas);
+        animacao.novoSprite(fundoNuvens);
+        animacao.ligar();
+        
+        }
+        
+    </script>
+</body>
+</html>
